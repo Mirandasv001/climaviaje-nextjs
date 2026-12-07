@@ -1,36 +1,95 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ClimaViaje
 
-## Getting Started
+Pronóstico del tiempo y recomendaciones de viaje para tus destinos favoritos de El Salvador y América Latina.
 
-First, run the development server:
+Aplicación web construida con **Next.js 16**, **TypeScript**, **Tailwind CSS** y **App Router**, que consume la API abierta de [Open-Meteo](https://open-meteo.com) (sin clave de API).
+
+## Características
+
+- Resumen del clima actual en ciudades de El Salvador y América Latina (página principal, renderizado en servidor).
+- Buscador de ciudades en tiempo real con debounce (`/explorar`).
+- Pronóstico de 5 días y recomendaciones de viaje por destino (`/destino/[city]`).
+- Gestión de ciudades favoritas con `localStorage` y comparativa de temperaturas (`/favoritos`).
+- Skeleton de carga (`loading.tsx`) y pantallas de error con reintento (`error.tsx`).
+- Diseño responsivo (móvil y escritorio) con barra de navegación y pie de página.
+- Route Handlers como proxy hacia Open-Meteo (`/api/weather`, `/api/favorites`).
+
+## Requisitos
+
+- Node.js 18 o superior (se probó con Node 26).
+- npm (incluido con Node).
+
+## Configuración de entorno
+
+Copia `.env.example` a `.env.local` y ajusta los valores si es necesario:
+
+```bash
+cp .env.example .env.local
+```
+
+Contenido de `.env.example`:
+
+```
+NEXT_PUBLIC_APP_NAME=ClimaViaje
+WEATHER_API_BASE_URL=https://api.open-meteo.com/v1
+GEOCODING_API_BASE_URL=https://geocoding-api.open-meteo.com/v1
+```
+
+`.env.local` se ignora en Git (`.env*.local`); `.env.example` se conserva en el repositorio.
+
+## Instalación y ejecución
+
+Instalar dependencias:
+
+```bash
+npm install
+```
+
+Ejecutar en modo de desarrollo:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+La aplicación estará disponible en `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Compilar para producción:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+```
 
-## Learn More
+Ejecutar lint:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run lint
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Despliegue en producción
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Se recomienda desplegar en [Vercel](https://vercel.com).
 
-## Deploy on Vercel
+Enlace de producción (pendiente de despliegue): [https://climaviaje.vercel.app](https://climaviaje.vercel.app)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Estructura del proyecto
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+  app/
+    page.tsx                 # Inicio (Server Component)
+    layout.tsx               # Layout raíz con Navbar y Footer
+    loading.tsx / error.tsx  # Carga y error globales
+    explorar/                # Buscador en tiempo real (Client Component)
+    favoritos/               # Gestión de favoritos (Client Component)
+    destino/[city]/          # Detalle de destino (Server Component)
+    api/
+      weather/route.ts       # Pronóstico del clima
+      favorites/route.ts     # Destinos recomendados
+  components/
+    Navbar.tsx, Footer.tsx, WeatherCard.tsx, Skeleton.tsx
+  lib/weather.ts             # Cliente tipado de Open-Meteo
+```
+
+## Licencia
+
+Privado — uso educativo y de demostración.

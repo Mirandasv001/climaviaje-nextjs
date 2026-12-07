@@ -9,7 +9,7 @@ interface Favorite {
   addedAt: string;
 }
 
-let favorites: Favorite[] = [
+const favorites: Favorite[] = [
   {
     id: "1",
     city: "San Salvador",

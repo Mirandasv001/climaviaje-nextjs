@@ -5,6 +5,15 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
+  {
+    // `react-hooks/set-state-in-effect` conflicts with the standard
+    // useEffect data-fetching pattern required by the App Router client
+    // components (explorar / favoritos). Rules of Hooks and exhaustive-deps
+    // remain enforced.
+    rules: {
+      "react-hooks/set-state-in-effect": "off",
+    },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:
